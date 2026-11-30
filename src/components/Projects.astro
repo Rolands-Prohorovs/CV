@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import peikko from "../assets/logos/peikko.png";
+import seul from "../assets/logos/SEUL.png";
+import museum from "../assets/logos/museum.png";
+import { projects } from "../data/cv";
+
+const logos = {
+  peikko: { src: peikko, alt: "Peikko logo" },
+  seul: { src: seul, alt: "SEUL logo" },
+  museum: { src: museum, alt: "Illustration of Urajärvi Manor" },
+};
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <p class="kicker">02 · Client projects</p>
+      <h2 id="projects-title" class="section-title">
+        Software built <em>with and for</em> real organisations.
+      </h2>
+    </header>
+
+    <div class="projects">
+      {projects.map((p, i) => (
+        <article class={`project project-${p.id}`} data-reveal aria-labelledby={`p-${p.id}`}>
+          <div class="project-visual">
+            <Image
+              src={logos[p.logo].src}
+              alt={logos[p.logo].alt}
+              widths={[240, 480]}
+              sizes="240px"
+            />
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <span>{p.kind}</span>
+              <span>{p.period}</span>
+            </div>
+            <h3 id={`p-${p.id}`} class="project-title">
+              {p.title} <span class="project-client">· {p.client}</span>
+            </h3>
+            <p class="project-summary">{p.summary}</p>
+            <p class="project-role">{p.role}</p>
+            <ul class="checklist">
+              {p.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              {p.stack.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

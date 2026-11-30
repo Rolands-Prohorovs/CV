@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import desktop from "../assets/projects/nc-website.png";
+import mobile from "../assets/projects/nc-website-mobile.png";
+import { thesis } from "../data/cv";
+---
+
+<section id="thesis" class="section section-ink" aria-labelledby="thesis-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <p class="kicker">01 · Featured work</p>
+      <h2 id="thesis-title" class="section-title">
+        {thesis.kind}: <em>{thesis.title}</em>
+      </h2>
+      <p class="section-sub">
+        For {thesis.client} · {thesis.period}
+        <span class="pill pill-live"><span class="dot" aria-hidden="true"></span>{thesis.status}</span>
+      </p>
+    </header>
+
+    <div class="showcase" data-reveal>
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <div class="browser-url">Lahti newcomer guide · Home</div>
+        </div>
+        <Image
+          src={desktop}
+          alt="The Lahti newcomer guide home page: a welcome banner, XP, streak and task tiles, today's daily tasks and a to-do list."
+          widths={[700, 1100, 1600]}
+          sizes="(max-width: 1100px) 92vw, 960px"
+        />
+      </div>
+      <div class="phone">
+        <Image
+          src={mobile}
+          alt="The Progress page on a phone, with daily tasks and the league."
+          widths={[220, 440]}
+          sizes="220px"
+        />
+      </div>
+    </div>
+
+    <div class="thesis-body">
+      <div data-reveal>
+        <p class="lead-light">{thesis.summary}</p>
+        <p class="muted-light role-line">{thesis.role}</p>
+        <ul class="tags tags-light" aria-label="Technologies">
+          {thesis.stack.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <ol class="highlights" data-reveal>
+        {thesis.highlights.map((h, i) => (
+          <li>
+            <span class="hl-num">{String(i + 1).padStart(2, "0")}</span>
+            <span>{h}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

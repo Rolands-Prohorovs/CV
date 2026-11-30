@@ -1,0 +1,29 @@
+---
+import { profile } from "../data/cv";
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <p class="kicker kicker-light" data-reveal>07 · Contact</p>
+    <h2 id="contact-title" class="contact-title" data-reveal>
+      Have a role or a project in mind? <em>Let's talk.</em>
+    </h2>
+
+    <a class="contact-email" href={`mailto:${profile.email}`} data-reveal>
+      {profile.email}
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <div class="contact-links" data-reveal>
+      <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href={profile.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <span>{profile.location}</span>
+    </div>
+
+    <div class="footer-bar">
+      <span>© {year} {profile.name}</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,32 @@
+---
+const links = [
+  { label: "Thesis", href: "#thesis" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Studies", href: "#studies" },
+  { label: "About", href: "#about" },
+];
+---
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a href="#top" class="nav-brand" aria-label="Rolands Prohorovs, back to top">
+      <span class="nav-mark" aria-hidden="true">RP</span>
+      <span class="nav-name">Rolands Prohorovs</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-dark btn-sm">Get in touch</a>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav?.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
