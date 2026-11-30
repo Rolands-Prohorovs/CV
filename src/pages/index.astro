@@ -7,6 +7,7 @@ import Thesis from "../components/Thesis.astro";
 import Projects from "../components/Projects.astro";
 import Skills from "../components/Skills.astro";
 import Experience from "../components/Experience.astro";
+import Studies from "../components/Studies.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import { profile } from "../data/cv";
@@ -74,6 +75,7 @@ const ogImage = new URL(withBase("og.png"), Astro.site).href;
       <Projects />
       <Skills />
       <Experience />
+      <Studies />
       <About />
     </main>
     <Contact />

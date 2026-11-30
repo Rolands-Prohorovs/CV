@@ -1,0 +1,51 @@
+---
+import { studies } from "../data/cv";
+
+const pct = (n: number) => `${((n / studies.total) * 100).toFixed(1)}%`;
+const todo = studies.total - studies.completed - studies.inProgress;
+---
+
+<section id="studies" class="section section-soft" aria-labelledby="studies-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <p class="kicker">05 · Learning path</p>
+      <h2 id="studies-title" class="section-title">What I've learned, <em>and what's next.</em></h2>
+      <p class="section-sub">{studies.programme}, {studies.school} · status {studies.asOf}</p>
+    </header>
+
+    <div class="credits" data-reveal>
+      <div class="credits-top">
+        <p><span class="credits-num">{studies.completed}</span> of {studies.total} credits completed</p>
+        <ul class="credits-legend">
+          <li><span class="sw sw-done"></span>Completed {studies.completed}</li>
+          <li><span class="sw sw-now"></span>In progress {studies.inProgress}</li>
+          <li><span class="sw sw-next"></span>Remaining {todo}</li>
+        </ul>
+      </div>
+      <div
+        class="credits-bar"
+        role="img"
+        aria-label={`${studies.completed} credits completed, ${studies.inProgress} in progress, ${todo} remaining, out of ${studies.total}`}
+      >
+        <span class="bar-done" style={`width:${pct(studies.completed)}`}></span>
+        <span class="bar-now" style={`width:${pct(studies.inProgress)}`}></span>
+      </div>
+    </div>
+
+    <ol class="path">
+      {studies.stages.map((s) => (
+        <li class={`path-col path-${s.tone}`} data-reveal>
+          <h3 class="path-label"><span class="path-dot" aria-hidden="true"></span>{s.label}</h3>
+          <ul>
+            {s.items.map((it) => (
+              <li>
+                <span>{it.name}</span>
+                <span class="cr">{it.cr} cr</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

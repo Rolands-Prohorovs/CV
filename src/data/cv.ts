@@ -200,3 +200,51 @@ export const facts = [
   { label: "Certification", value: "First aid certificate" },
   { label: "Driving licence", value: "Category B" },
 ];
+
+// Study roadmap: Bachelor's Degree Programme in Industrial Information Technology, 240 cr.
+// Status on 30 Nov 2026.
+export const studies = {
+  programme: "Industrial Information Technology",
+  school: "LAB University of Applied Sciences",
+  total: 240,
+  completed: 153,
+  inProgress: 46,
+  asOf: "Nov 2026",
+  stages: [
+    {
+      label: "Completed",
+      tone: "done",
+      items: [
+        { name: "Designing & Implementing an IoT Pipeline", cr: 30 },
+        { name: "Virtualization: Networks and Security", cr: 15 },
+        { name: "Introduction to Industrial ICT Engineering", cr: 15 },
+        { name: "Embedded Systems", cr: 9 },
+        { name: "Practical training at Urajärvi, SEUL and Peikko", cr: 30 },
+        { name: "Mathematics, physics and ICT science", cr: 15 },
+        { name: "AI Series: GitHub", cr: 3 },
+      ],
+    },
+    {
+      label: "Now · ends Dec 2026",
+      tone: "now",
+      items: [
+        { name: "DevOps Engineering", cr: 15 },
+        { name: "Data and RDI as success factors", cr: 15 },
+        { name: "Bachelor's thesis", cr: 15 },
+      ],
+    },
+    {
+      label: "Next · 2027",
+      tone: "next",
+      items: [
+        { name: "Software and system architectures", cr: 6 },
+        { name: "Cloud Fundamentals", cr: 5 },
+        { name: "Custom AI Applications and API Interfaces", cr: 5 },
+        { name: "Cryptography", cr: 5 },
+        { name: "Ethical Hacking", cr: 5 },
+        { name: "Network Traffic Analysis with Wireshark", cr: 5 },
+        { name: "Fullstack Cybersecurity in Next.js", cr: 3 },
+      ],
+    },
+  ],
+};

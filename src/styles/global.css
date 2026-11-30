@@ -735,6 +735,139 @@ em {
   color: var(--ink-2);
 }
 
+/* ---------- Studies ---------- */
+.credits {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+.credits-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+  color: var(--ink-2);
+}
+.credits-num {
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--ink);
+  margin-right: 0.35rem;
+}
+.credits-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.credits-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.sw {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+.sw-done,
+.bar-done {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.sw-now,
+.bar-now {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.credits-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  overflow: hidden;
+  gap: 2px;
+}
+.credits-bar span {
+  display: block;
+  height: 100%;
+}
+.path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.path-col {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.path-now {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.path-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.path-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.path-now .path-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.path-now .path-label {
+  color: var(--accent);
+}
+.path-next .path-dot {
+  background: transparent;
+  border: 1.5px solid var(--muted);
+}
+.path-col li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.path-next li {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.cr {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-top: 0.15rem;
+}
+
 /* ---------- About ---------- */
 .about-grid {
   display: grid;
@@ -901,6 +1034,9 @@ em {
 }
 
 @media (max-width: 900px) {
+  .path {
+    grid-template-columns: 1fr;
+  }
   .hero-grid,
   .thesis-body,
   .exp-grid,
