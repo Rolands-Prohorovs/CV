@@ -87,10 +87,14 @@ npm run preview
 
 ```
 /
-├── public/              # Static assets (logos, images, favicon)
+├── public/              # Files served as-is (favicon, social preview image)
 ├── src/
+│   ├── assets/          # Photos, logos and screenshots (optimised to WebP at build)
+│   ├── components/      # One component per page section
+│   ├── data/cv.ts       # All CV content: edit this to update the site
+│   ├── lib/url.ts       # withBase(): links to public/ files under the /CV base path
 │   ├── pages/           # Site pages (index.astro)
-│   └── styles/          # Global Tailwind/CSS styles
+│   └── styles/          # Global styles and design tokens
 ├── astro.config.mjs     # Astro configuration
 ├── tsconfig.json        # TypeScript configuration
 └── package.json         # Project metadata and dependencies

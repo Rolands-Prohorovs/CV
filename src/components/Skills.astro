@@ -1,0 +1,32 @@
+---
+import { skills, strengths } from "../data/cv";
+---
+
+<section id="skills" class="section section-soft" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <p class="kicker">03 · Skills</p>
+      <h2 id="skills-title" class="section-title">The toolkit <em>behind the work.</em></h2>
+    </header>
+
+    <div class="skill-grid" data-reveal>
+      {skills.map((s) => (
+        <div class="skill-col">
+          <h3>{s.group}</h3>
+          <ul>
+            {s.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="strengths" data-reveal>
+      {strengths.map((s) => (
+        <div class="strength">
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

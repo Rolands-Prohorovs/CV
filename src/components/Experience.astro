@@ -1,0 +1,45 @@
+---
+import { education, experience } from "../data/cv";
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <p class="kicker">04 · Experience</p>
+      <h2 id="experience-title" class="section-title">Work and <em>education.</em></h2>
+    </header>
+
+    <div class="exp-grid">
+      <div data-reveal>
+        <h3 class="col-title">Work</h3>
+        <ol class="timeline">
+          {experience.map((e) => (
+            <li>
+              <p class="tl-period">{e.period}</p>
+              <div>
+                <h4>{e.role}</h4>
+                <p class="tl-place">{e.place}</p>
+                <p class="tl-details">{e.details}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div data-reveal>
+        <h3 class="col-title">Education</h3>
+        <ol class="timeline">
+          {education.map((e) => (
+            <li>
+              <p class="tl-period">{e.period}</p>
+              <div>
+                <h4>{e.title}</h4>
+                <p class="tl-place">{e.place}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
